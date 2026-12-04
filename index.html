@@ -351,13 +351,11 @@ resize(); phase = targetPhase = S.count; render(true);
 if (S.target && S.count >= S.target) $('done').classList.add('show');
 requestAnimationFrame(loop);
 
-// ---------- учёт новых пользователей (один раз на устройство) ----------
+// ---------- учёт пользователей: отправляем при каждом запуске, сервер сам учитывает каждого один раз ----------
 const STATS_URL = 'https://script.google.com/macros/s/AKfycbwSLvSt1O3jHKJc8TOMtLfRZzcJjuurVJbS7sFwYKXCK4__kqJbrahyWhQzE1-2y2Y/exec';
 try {
-  if (tg && tg.initData && STATS_URL.startsWith('https://') && !localStorage.getItem('tasbih_reported')) {
-    fetch(STATS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ initData: tg.initData }) })
-      .then(() => { try { localStorage.setItem('tasbih_reported', '1'); } catch (e) {} })
-      .catch(() => {});
+  if (tg && tg.initData && STATS_URL.startsWith('https://')) {
+    fetch(STATS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ initData: tg.initData }) }).catch(() => {});
   }
 } catch (e) {}
 </script>
