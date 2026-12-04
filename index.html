@@ -90,7 +90,7 @@
     <div class="meaning" id="me"></div>
   </div>
 
-  <div class="bottom"><span class="hint" id="hint">Нажмите в любом месте экрана</span></div>
+  <div class="bottom" style="flex-direction:column;align-items:center;gap:4px"><span class="hint" id="hint">Нажмите в любом месте экрана</span><span style="font-size:10px;opacity:.45;max-width:300px">Открывая приложение, вы соглашаетесь, что ваше имя и ник учитываются в статистике пользователей</span></div>
 </div>
 
 <div class="counter" id="counter">
@@ -350,6 +350,16 @@ addEventListener('resize', resize);
 resize(); phase = targetPhase = S.count; render(true);
 if (S.target && S.count >= S.target) $('done').classList.add('show');
 requestAnimationFrame(loop);
+
+// ---------- учёт новых пользователей (один раз на устройство) ----------
+const STATS_URL = 'https://script.google.com/macros/s/AKfycbwSLvSt1O3jHKJc8TOMtLfRZzcJjuurVJbS7sFwYKXCK4__kqJbrahyWhQzE1-2y2Y/exec';
+try {
+  if (tg && tg.initData && STATS_URL.startsWith('https://') && !localStorage.getItem('tasbih_reported')) {
+    fetch(STATS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ initData: tg.initData }) })
+      .then(() => { try { localStorage.setItem('tasbih_reported', '1'); } catch (e) {} })
+      .catch(() => {});
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
